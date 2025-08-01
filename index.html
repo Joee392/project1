@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONAC - Improve Your Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #fff7ed;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: black;
+    }
+
+    
+    header {
+      width: 100%;
+      background-color: #F8C365;
+    }
+
+    header nav {
+      display: flex;
+      justify-content: space-around;
+      gap: 2%;
+      flex-direction: row;
+      padding: 70px 0 40px;
+    }
+
+    header nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    header nav ul li {
+      padding: 0 20px;
+    }
+
+    header nav ul#pages li a,
+    header nav ul#acc li a {
+      text-decoration: none;
+      color: black;
+      font-size: 22px;
+    }
+
+    header nav ul#logo li {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    header nav ul#acc li a#signup {
+      padding: 20px 40px;
+      border: 1px solid black;
+      color: white;
+      background-color: black;
+      border-radius: 50px;
+    }
+
+    header section#firstsection {
+      display: flex;
+      justify-content: space-around;
+      padding: 200px 0 50px;
+    }
+
+    header section#firstsection #left {
+      width: 38%;
+    }
+
+    header section#firstsection #left h1 {
+      font-size: 110px;
+      word-spacing: -10px;
+    }
+
+    header section#firstsection h1 span.italic {
+      background-color: black;
+      font-family: serif;
+      font-style: italic;
+      font-weight: 200;
+      padding: 0 15px 0 25px;
+      border: 1px solid black;
+      border-radius: 90px;
+      color: #F8C365;
+    }
+
+    header section#firstsection #right {
+      width: 24%;
+      padding: 70px 0;
+    }
+
+    header section#firstsection #right p {
+      font-size: 24px;
+      color: rgb(62, 62, 62);
+      line-height: 34px;
+      padding-bottom: 50px;
+    }
+
+    header section#firstsection #right a {
+      font-size: 26px;
+      font-weight: 600;
+      padding: 20px 30px;
+      border: 2px solid black;
+      border-radius: 40px;
+      background-color: transparent;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 2rem 3rem;
+      background-color: #fff;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .stats div {
+      text-align: center;
+    }
+
+    
+    .smart-section {
+      background-color: #fff7e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .smart-container {
+      display: flex;
+      align-items: center;
+      max-width: 1200px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .smart-image {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .smart-image img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .smart-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .smart-text h1 {
+      font-size: 40px;
+      color: #1b1b1b;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .smart-text .highlight {
+      background-color: #ffcc59;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .smart-text p {
+      color: #333;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+
+    /* FEATURES SECTION */
+    .features-section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .top-row, .bottom-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .features-header {
+      flex: 2;
+      background-color: #1a1a1a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: left;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 250px;
+    }
+
+    .features-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .features-header h2 span {
+      color: #ffcc74;
+    }
+
+    .features-header p {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-header .button {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffcc74;
+      color: #000;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .features-header .button::after {
+      content: '→';
+      margin-left: 8px;
+    }
+
+    .feature-card {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      flex: 1;
+      min-width: 220px;
+      height: 250px;
+    }
+
+    .feature-card img {
+      width: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    
+    .cta {
+      background-color: #ffcc74;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin: 2rem;
+    }
+
+    .enroll {
+      padding: 10px 20px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+
+    .enroll:hover {
+      background-color: #ff9900;
+    }
+
+   
+    footer {
+      background-color: #1a1a1a;
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+  .container {
+      width: 100vw;
+      padding: 60px 60px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    .top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .text-content {
+      max-width: 500px;
+    }
+
+    .text-content h1 {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      background-color: #fecd57;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 500;
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .text-content p {
+      margin-bottom: 25px;
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .text-content ul {
+      list-style: none;
+    }
+
+    .text-content ul li {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .text-content ul li::before {
+      content: "✔";
+      color: orange;
+      margin-right: 10px;
+    }
+
+    .top-image {
+      max-width: 400px;
+    }
+
+    .top-image img {
+      width: 100%;
+    }
+
+    .bottom-section {
+      background-color: #fecb57;
+      padding: 40px;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 340px;
+      max-width: 1100px;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .bottom-left img {
+      width: 180px;
+      object-fit: contain;
+    }
+
+    .bottom-right {
+      max-width: 500px;
+    }
+
+    .bottom-right h2 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .bottom-right h2 em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .bottom-right p {
+      font-size: 14px;
+      margin: 10px 0 20px 0;
+      color: #444;
+    }
+
+    .order-btn {
+      background-color: #111;
+      color: #fff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .order-btn:hover {
+      background-color: #333;
+    }
+
+    
+    .popular-section {
+      background-color: #111;
+      padding: 60px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .popular-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .popular-section h2 span {
+      background-color: #ffcc59;
+      padding: 5px 15px;
+      border-radius: 999px;
+      color: #000;
+      font-style: italic;
+    }
+
+    .course-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background-color: #fff;
+      color: #000;
+      width: 280px;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .rating-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .card button {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      
+    }
+
+    .card button:hover {
+      background-color: #ffcc59;
+      color: #000;
+    }
+
+    
+    .app-section {
+      background-color: #fff4dd;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .app-section h2 {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .app-section h2 span {
+      background-color: #fcd56b;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .store-buttons {
+      margin-top: 20px;
+    }
+
+    .store-buttons img {
+      height: 50px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      color: #fff;
+      padding: 50px 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+    }
+
+    .footer-left {
+      max-width: 300px;
+    }
+
+    .footer-left h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .footer-left p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .footer-columns {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      font-size: 12px;
+      color: #ccc;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .top-section, .bottom-section, .footer-columns {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+      .top-image {
+        margin-top: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      header section#firstsection {
+        flex-direction: column;
+        text-align: center;
+        padding: 100px 20px;
+      }
+
+      .smart-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .smart-text h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header>
+    <nav>
+      <ul id="pages">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="course.html">Course</a></li>
+      </ul>
+      <ul id="logo">
+        <li>MONAC</li>
+      </ul>
+      <ul id="acc">
+        <li><a href="Log in.html">Log In</a></li>
+        <li><a href="Sign up.html" id="signup">Sign Up</a></li>
+      </ul>
+    </nav>
+
+    <section id="firstsection">
+      <div id="left">
+        <h1><span class="block">Improve your</span><span class="italic">Skills</span> Faster</h1>
+      </div>
+      <div id="right">
+        <p>Speed Up The Skill Acquisition Process By<br>Finding Unlimited Courses That Matches Your Niche.</p>
+        <a href="enrollnow.html">Enroll Now</a>
+      </div>
+    </section>
+  </header>
+    <section id="secondsection">
+        <img src="image.png" alt="sectionimg" width="100%">
+
+  
+  <section class="stats">
+    <div><div>4.5</div><small>Stars Rating</small></div>
+    <div><div>30M</div><small>Active Learners</small></div>
+    <div><div>2M+</div><small>Users Enrolled</small></div>
+    <div><div>1k+</div><small>Popular Courses</small></div>
+  </section>
+
+  
+  <section class="smart-section">
+    <div class="smart-container">
+      <div class="smart-image">
+        <img src="Screenshot 2025-08-01 052048.png" alt="Online Education Illustration">
+      </div>
+      <div class="smart-text">
+        <h1>We Provide <span class="highlight">Smart</span> Online Education</h1>
+        <p>Our courses come with assigned projects, direct interactions with mentors, relevant resources, and tools that help you dive into in-depth learning from anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="features-section">
+    <div class="top-row">
+      <div class="features-header">
+        <h2>Our <span>Features</span></h2>
+        <p>Special For you</p>
+        <a href="#" class="button">See All Features</a>
+      </div>
+      <div class="feature-card">
+        <img src="1.png" alt="Icon">
+        <h3>Get Certificate</h3>
+        <p>Add value to your certificates and increase your chances of getting hired in your dream job.</p>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <div class="feature-card">
+        <img src="2.png" alt="Icon">
+        <h3>Amazing Instructor</h3>
+        <p>Our amazing instructors bring experience, knowledge and fun on the table.</p>
+      </div>
+      <div class="feature-card">
+        <img src="3.png" alt="Icon">
+        <h3>Life Time Support</h3>
+        <p>You will have lifetime access to the courses & resources. Also contacting instructors anytime!</p>
+      </div>
+      <div class="feature-card">
+        <img src="4.png" alt="Icon">
+        <h3>Video Lesson</h3>
+        <p>Recorded version of lectures from professional instructions to boost your growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="top-section">
+      <div class="text-content">
+        <h1>It's easy to start <span class="highlight">Learning</span></h1>
+        <p>Our Sign-In Process Lets You Start Your Learning Journey Without Much Hassle. Our Aim Is To Create A Great Learning Experience For You.</p>
+        <ul>
+          <li>Create Account</li>
+          <li>Purchase Lessons</li>
+          <li>Start Learning</li>
+        </ul>
+      </div>
+      <div class="top-image">
+        <img src="5.png" alt="Learning Image"/>
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="bottom-left">
+        <img src="6.png" alt="Teacher"/>
+      </div>
+      <div class="bottom-right">
+        <h2>Get <em>Ready</em> to Started</h2>
+        <p>After A Good Dinner One Can Forgive Anybody, Even One’s Own Relations.</p>
+        <a href="#" class="order-btn">Order Now →</a>
+      </div>
+    </div>
+  </main>
+
+  <section class="popular-section">
+    <h2>Popular <span>Courses</span></h2>
+    <div class="course-cards">
+      <div class="card">
+        <img src="7.png" alt="Course 1" />
+        <div class="rating-time">
+          <span>⭐ 4.9 (150)</span>
+          <span>⏱ 03:35:55</span>
+        </div>
+        <h3>Learn English: Beginning Grammar</h3>
+        <button>View Course</button>
+      </div>
+      <div class="card">
+        <img src="8.png" alt="Course 2" />
+        <div class="rating-time">
+          <span>⭐ 4.9 (150)</span>
+          <span>⏱ 03:35:55</span>
+        </div>
+        <h3>Learn English: Beginning Grammar</h3>
+        <button style="background-color: #ffcc59; color: #000;">View Course</button>
+      </div>
+      <div class="card">
+        <img src="9.png" alt="Course 3" />
+        <div class="rating-time">
+          <span>⭐ 4.9 (150)</span>
+          <span>⏱ 03:35:55</span>
+        </div>
+        <h3>Learn English: Beginning Grammar</h3>
+        <button>View Course</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="app-section">
+    <h2>Try Learning Free<br>on <span>Mobile App</span></h2>
+    <div class="store-buttons">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <h1>MONAC</h1>
+      <p>Speed up the skill acquisition process by finding unlimited courses that match your niche.</p>
+      <div class="footer-bottom">
+        &copy; Musemind 2022 — All rights reserved.
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li>About Us</li>
+          <li>Careers</li>
+          <li>Press Kit</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li>Blog</li>
+          <li>Help Center</li>
+          <li>UX Research Guide</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Product</h4>
+        <ul>
+          <li>Pricing</li>
+          <li>Enterprise</li>
+          <li>Integrate</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
